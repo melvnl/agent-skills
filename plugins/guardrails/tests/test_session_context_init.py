@@ -89,8 +89,18 @@ class SessionContextInitTest(HookTestCase):
         code, out, _ = self.hook({"hook_event_name": "SessionStart", "source": "startup"}, env=OPT_IN)
         self.assertIn("no Python, JavaScript/TypeScript or Go project found", out["systemMessage"])
 
-    def test_clarity_rule_can_be_disabled(self):
-        write_config(self.project, {"disabled": ["code-clarity"]})
+    def test_every_repo_gets_writing_rule(self):
+        code, out, _ = self.hook({"hook_event_name": "SessionStart", "source": "startup"})
+        self.assertIn("Writing clarity", reason(out))
+
+    def test_writing_rule_can_be_disabled_alone(self):
+        write_config(self.project, {"disabled": ["writing-clarity"]})
+        text = reason(self.hook({"hook_event_name": "SessionStart", "source": "startup"}, env=OPT_OUT)[1])
+        self.assertIn("Code clarity:", text)
+        self.assertNotIn("Writing clarity", text)
+
+    def test_clarity_rules_can_be_disabled(self):
+        write_config(self.project, {"disabled": ["code-clarity", "writing-clarity"]})
         code, out, _ = self.hook({"hook_event_name": "SessionStart", "source": "startup"}, env=OPT_OUT)
         self.assertEqual((code, out), (0, None))
 

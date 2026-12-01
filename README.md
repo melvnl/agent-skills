@@ -112,7 +112,7 @@ All 18 hooks are in `engineering-guardrails`. They check facts a pattern can dec
 {
   "financial_core": ["src/eligibility/**", "src/credit/**"],
   "commands": {"lint": "ruff check {files}", "verify": "make test"},
-  "disabled": ["code-clarity"]
+  "disabled": ["code-clarity", "writing-clarity"]
 }
 ```
 

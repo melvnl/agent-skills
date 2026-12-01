@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """session-context-init: give a new or resumed session the code clarity rule and Software Factory state.
 
-SessionStart hook. In every repository it adds the code clarity rule (turn off with "code-clarity" in
-`disabled`). In repositories that use the Software Factory (`.factory/` or `tasks/status.md` exists; the
+SessionStart hook. In every repository it adds the code clarity and writing clarity rules (turn each off with
+"code-clarity" or "writing-clarity" in `disabled`). In repositories that use the Software Factory (`.factory/` or `tasks/status.md` exists; the
 pre-rename name `tasks/STATUS.md` is read too) it also
 adds the session protocol reminder, a bounded snapshot of tasks/status.md, git branch, uncommitted change
 count and last commit, and which guardrail protections the project configured. After compaction it adds a
@@ -24,8 +24,18 @@ CLARITY_RULE = (
     "named constants and small functions. Do not add comments or docstrings that restate what the code does, "
     "docstrings on private or self-explanatory functions, banner comments, or change-log comments. Comment only "
     "why: a non-obvious constraint, workaround, or requirement ID. Write the shortest direct code that handles "
-    "the real cases: no checks for states that cannot occur, no single-use wrappers, no options nobody asked "
-    "for. Leave existing comments alone unless the change touches the code they describe.")
+    "the real cases: no checks for states that cannot occur, no try/catch around code that cannot fail, no "
+    "single-use wrappers, no options nobody asked for, no reimplementing what the standard library or project "
+    "already provides, no compatibility shims for code changed in the same change, no casts that only silence "
+    "the type checker. Leave existing comments alone unless the change touches the code they describe.")
+WRITING = "writing-clarity"
+WRITING_RULE = (
+    "Writing clarity, for docs, specs, reports, PR descriptions and commit messages: one name per thing, reused "
+    "everywhere. Give the number, file, command or id instead of an adjective. Say what a change does, not how it "
+    "feels. Cut any sentence that could appear unchanged in another project's docs. No filler, praise, closing "
+    "offers, or stock words (leverage, utilize, robust, seamless, comprehensive, crucial, delve). One hedge at "
+    "most, only for real uncertainty. No \"not just X, but Y\", no forced groups of three, no trailing -ing "
+    "clauses that add no fact. Active voice; name who does what.")
 
 
 PROBE_EXT = {"python": ".py", "js": ".ts", "go": ".go"}
@@ -111,7 +121,7 @@ def main(data):
     if not config.enabled(cfg, NAME):
         return
     status_path = find_status(project)
-    parts = [CLARITY_RULE] if config.enabled(cfg, CLARITY) else []
+    parts = [rule for key, rule in ((CLARITY, CLARITY_RULE), (WRITING, WRITING_RULE)) if config.enabled(cfg, key)]
     if os.path.isdir(os.path.join(project, ".factory")) or status_path:
         parts += factory_context(data, project, cfg, status_path)
     summary = toolchain_summary(data, project, cfg) if data.get("source") in (None, "startup", "resume", "clear") else None
