@@ -76,6 +76,8 @@ A list of findings, each with: **severity**, location (`file:line`), the problem
 ### Maintainability
 - [ ] Follows `coding-standards.md`: naming, modularity, type safety, no unnecessary abstractions.
 - [ ] No code bigger than the task needs: unused options, checks for states that cannot occur, pass-through wrappers, comments that restate the code.
+- [ ] A comment explaining surprising behavior in our own code is a finding: suggest the rename, type, extraction, or restructure that makes it unnecessary. Comments about constraints we cannot change (vendor, platform, protocol) stay.
+- [ ] A constraint stated only in a comment ("do not remove", "must run before X") is enforced by a type, test, assertion, or lint rule where that is cheap, and the comment then goes.
 - [ ] Docs updated where behavior, architecture, or contracts changed.
 
 ### Test quality
