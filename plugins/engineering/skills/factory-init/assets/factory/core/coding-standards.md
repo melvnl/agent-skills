@@ -57,6 +57,17 @@ Before introducing an interface, base class, generic helper, factory, or wrapper
 
 Otherwise, write the direct code. Duplication of two small similar blocks is acceptable; extract on the third occurrence ("rule of three").
 
+Write the least code that handles the real cases. Do not add:
+
+1. Checks for states that types or callers already rule out (re-validating validated input, null checks on non-null values).
+2. `try`/`catch` around code that cannot fail, or a catch that only logs and rethrows.
+3. Parameters, options, flags, or config nobody asked for; defaults for arguments every caller passes.
+4. Single-use wrappers, helpers, or intermediate variables that only rename.
+5. Reimplementations of what the standard library, framework, or an existing project utility already does.
+6. Compatibility shims, re-exports, or aliases for code changed in the same change with no external callers.
+7. Casts, `!`, or ignore directives that silence the type checker instead of fixing the type.
+8. Names padded with type words (`userDataList`, `resultObj`); name the domain thing (`activeUsers`).
+
 ## 6. Comments and documentation
 
 Make code impossible to misunderstand instead of explaining it. When code needs a comment to be understood, first try a better name, a type, a named constant, or a smaller function. Comment only what the code cannot say.
