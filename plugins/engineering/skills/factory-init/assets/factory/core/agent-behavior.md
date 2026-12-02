@@ -71,6 +71,21 @@ Every task ends with a report (inline for small tasks; `implementation-report.md
 
 Be factual. Do not overstate completeness or confidence.
 
+### Writing
+
+Applies to reports, specs, ADRs, PR descriptions, commit messages, and READMEs.
+
+1. One name per thing. Reuse the spec's ids and terms; never swap in a synonym.
+2. Give the number, file, command, or id instead of an adjective ("3 of 4 tests pass", not "mostly passing").
+3. Say what the change does, not how it feels ("removes the N+1 query", not "improves performance").
+4. Cut any sentence that could appear unchanged in another project's docs.
+5. Cut filler ("in order to" → "to"; delete "it is important to note that"), praise, and closing offers.
+6. One hedge at most, only for real uncertainty; otherwise state what is unknown.
+7. Use the plain word: "use", not "leverage" or "utilize"; "is", not "serves as". No "robust", "seamless", "comprehensive", "crucial", "delve".
+8. No "not just X, but Y", no forced groups of three, no trailing "-ing" clauses that add no fact ("…, ensuring reliability").
+9. Active voice; name who does what.
+10. Bold only what the reader must not miss. No decorative emoji.
+
 ## 6. Session hygiene
 
 - At the start of a resumed session, follow `.factory/workflows/resume-work.md`.
