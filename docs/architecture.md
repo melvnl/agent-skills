@@ -33,7 +33,7 @@ Arrows are `dependencies` in `plugin.json`. Installing a plugin installs what it
 
 | Plugin | Purpose | Status |
 |---|---|---|
-| spec-driven-engineering | Software Factory (11 workflows), product discovery, PRD analysis, decomposition, acceptance criteria, traceability, planning, loop engineering | 9 skills, 5 agents, discovery and PRD eval suites |
+| spec-driven-engineering | Software Factory (11 workflows), product discovery, PRD analysis, decomposition, acceptance criteria, traceability, planning, loop engineering, QA planning | 10 skills, 5 agents, discovery, PRD and QA eval suites |
 | technical-writing | Engineering blog pipeline | 4 skills |
 | backend-engineering | Backend and database engineer agents | 2 agents |
 | reviewers | Observability, security, fintech-domain and financial-invariant reviewer agents | 4 agents |
