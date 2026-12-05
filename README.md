@@ -179,7 +179,7 @@ Progress lives in the project (`tasks/status.md`, specs, task files), so any ses
 | [engineering-orchestrator](plugins/engineering/agents/engineering-orchestrator.md) | spec-driven-engineering | Runs the stages and gates, keeps status current | Status documents |
 | [product-requirements-analyst](plugins/engineering/agents/product-requirements-analyst.md) | spec-driven-engineering | Discovery, PRD analysis, draft specs | Requirement documents |
 | [solution-architect](plugins/engineering/agents/solution-architect.md) | spec-driven-engineering | Designs and ADRs | Design documents |
-| [qa-engineer](plugins/engineering/agents/qa-engineer.md) | spec-driven-engineering | Verifies against acceptance criteria | Nothing (runs tests) |
+| [qa-engineer](plugins/engineering/agents/qa-engineer.md) | spec-driven-engineering | Verifies against acceptance criteria and approved QA plans | Nothing (runs tests) |
 | [code-reviewer](plugins/engineering/agents/code-reviewer.md) | spec-driven-engineering | Reviews against spec and standards | Nothing |
 | [backend-engineer](plugins/backend/agents/backend-engineer.md) | backend-engineering | Implements approved tasks test-first | Code in the task's scope |
 | [database-engineer](plugins/backend/agents/database-engineer.md) | backend-engineering | Schema, migrations, backfills, queries | Local or test databases |
