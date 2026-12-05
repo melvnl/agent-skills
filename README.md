@@ -23,7 +23,7 @@ Each project installs only the plugins it needs. Inspired by [addyosmani/agent-s
 | Specialist agents | 11 | `plugins/<profile>/agents/` |
 | Guardrail hooks | 18 (113 unit tests) | `plugins/guardrails/` |
 | Software Factory workflows | 11 (+ fintech overlay) | `plugins/engineering/skills/factory-init/assets/factory/workflows/` |
-| Eval cases | 13 | `plugins/<profile>/evals/` |
+| Eval cases | 18 | `plugins/<profile>/evals/` |
 
 ## Quick start
 
@@ -190,7 +190,7 @@ Progress lives in the project (`tasks/status.md`, specs, task files), so any ses
 
 ## Evals
 
-A skill or rule stays only if it beats plain Claude in a with-and-without eval; knowledge-only skills were removed for that reason. Suites cover product discovery, PRD analysis and the code clarity rule.
+A skill or rule stays only if it beats plain Claude in a with-and-without eval; knowledge-only skills were removed for that reason. Suites cover product discovery, PRD analysis, QA planning and the code clarity rule.
 
 ```bash
 claude plugin eval plugins/engineering --case missing-nfrs --runs 1 --ablation none
