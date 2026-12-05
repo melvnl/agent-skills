@@ -24,6 +24,10 @@ Spec-driven engineering core: the Software Factory and the skills for turning re
 
 - **[loop-engineering](skills/loop-engineering/SKILL.md)**: Runs each task as a closed loop (implement, instrument, test, diagnose, fix, verify, checkpoint) with explicit stop conditions and persisted state.
 
+### Quality engineering
+
+- **[quality-engineering](skills/quality-engineering/SKILL.md)**: Plans QA for any change, inside or outside the Software Factory: repository discovery, a one-question-at-a-time developer interview, business flow and blast-radius mapping, and a risk-based QA decision and test plan approved before `qa-engineer` runs it.
+
 ## Agents
 
 - **[engineering-orchestrator](agents/engineering-orchestrator.md)**: Sequences Software Factory stages and gates, assigns implementation and independent reviews to specialists, keeps STATUS current; edits state docs only.

@@ -19,7 +19,7 @@ Each project installs only the plugins it needs. Inspired by [addyosmani/agent-s
 | | Count | Where |
 |---|---|---|
 | Plugins | 5 | `plugins/<profile>/` |
-| Skills | 13 | `plugins/<profile>/skills/` |
+| Skills | 14 | `plugins/<profile>/skills/` |
 | Specialist agents | 11 | `plugins/<profile>/agents/` |
 | Guardrail hooks | 18 (113 unit tests) | `plugins/guardrails/` |
 | Software Factory workflows | 11 (+ fintech overlay) | `plugins/engineering/skills/factory-init/assets/factory/workflows/` |
@@ -48,7 +48,7 @@ To update a local checkout, `git pull` and start a new session (or run `/reload-
 
 | Profile | Plugin | What you get | Installed by default |
 |---|---|---|---|
-| `core` | [spec-driven-engineering](plugins/engineering/README.md) | 9 skills and 5 agents: Software Factory, product discovery, PRD analysis, specs, planning, implementation loop | yes |
+| `core` | [spec-driven-engineering](plugins/engineering/README.md) | 10 skills and 5 agents: Software Factory, product discovery, PRD analysis, specs, planning, implementation loop, QA planning | yes |
 | `guardrails` | [engineering-guardrails](plugins/guardrails/README.md) | 18 hooks, active in every session | yes |
 | `backend` | [backend-engineering](plugins/backend/README.md) | 2 implementer agents: backend and database engineer (pulls in `core`) | no |
 | `reviewers` | [reviewers](plugins/reviewers/README.md) | 4 read-only reviewer agents: observability, security, fintech policy, financial invariants | no |
@@ -161,6 +161,7 @@ Progress lives in the project (`tasks/status.md`, specs, task files), so any ses
 | [requirement-traceability](plugins/engineering/skills/requirement-traceability/SKILL.md) | Checking PRD → spec → task → code → test links before closing a feature |
 | [planning-and-task-breakdown](plugins/engineering/skills/planning-and-task-breakdown/SKILL.md) | Turning an approved spec into ordered tasks |
 | [loop-engineering](plugins/engineering/skills/loop-engineering/SKILL.md) | Implementing a task list, with stop conditions |
+| [quality-engineering](plugins/engineering/skills/quality-engineering/SKILL.md) | Deciding what to test for a change, in or outside the Software Factory |
 
 **technical-writing:** interview → outline → draft → visuals → edit
 
