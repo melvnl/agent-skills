@@ -23,7 +23,7 @@ Each project installs only the plugins it needs. Inspired by [addyosmani/agent-s
 | Specialist agents | 11 | `plugins/<profile>/agents/` |
 | Guardrail hooks | 18 (113 unit tests) | `plugins/guardrails/` |
 | Software Factory workflows | 11 (+ fintech overlay) | `plugins/engineering/skills/factory-init/assets/factory/workflows/` |
-| Eval cases | 18 | `plugins/<profile>/evals/` |
+| Eval cases | 19 | `plugins/<profile>/evals/` |
 
 ## Quick start
 
