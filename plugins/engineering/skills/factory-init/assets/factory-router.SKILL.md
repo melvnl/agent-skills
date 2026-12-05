@@ -43,6 +43,7 @@ Disambiguation rules:
 - A FEATURE or BUG that needs a schema change runs `database-migration` for that part.
 - "I have an idea / let's build X from scratch": new-project (in an empty repository, via `factory-init`), starting with recorded discovery (`product-discovery` skill, mode A).
 - "We need X, but there's no PRD / it's not written down": FEATURE, with discovery in step 1 (`product-discovery`, mode B). If discovery shows several features, write the PRD rows first and continue with `prd-to-implementation` from phase 2.
+- "What should we test / QA this change / test plan for X": the `quality-engineering` skill, which plans QA through an interview and blast-radius analysis, then hands execution to `qa-engineer`. Inside a running workflow it serves that workflow's verification step; it is not a separate type.
 - Composite requests: split into units, order them (blocking bugs → refactors → features → docs), route each, and report per unit.
 
 If a routed workflow file is missing: look for an equivalent in `.factory/workflows/`. If there is none, tell the user about the gap, use the closest documented process explicitly, and recommend adding the workflow. Never improvise a process silently.
