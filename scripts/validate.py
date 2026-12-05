@@ -292,6 +292,7 @@ def check_hooks(plugins):
 PROMPT_KEYS = {"schema_version", "name", "description", "tags", "plugins", "runs", "expected_outcome", "model",
                "max_turns", "timeout_seconds", "allowed_tools", "append_system_prompt", "env"}
 GRADER_KEYS = {"type", "weight", "arm"}
+GRADER_ARMS = {"with-only", "both"}
 GRADER_TYPES = {"regex": {"pattern", "flags", "match", "target"}, "tool_used": {"tool", "input_match", "min", "max"},
                 "tool_order": {"before", "after"}, "file_exists": {"path", "exists"}, "llm": {"criteria", "focus"},
                 "baseline": {"baseline_file", "criteria"}}
@@ -326,6 +327,8 @@ def check_evals(plugins):
                 bad = set(gfm) - GRADER_KEYS - GRADER_TYPES[gtype]
                 if bad:
                     report("FAIL", f"{rel(g)}: keys {sorted(bad)} not valid for type {gtype}"); ok = False
+                if "arm" in gfm and gfm["arm"] not in GRADER_ARMS:
+                    report("FAIL", f"{rel(g)}: arm {gfm['arm']!r} must be one of {sorted(GRADER_ARMS)}"); ok = False
                 if gtype == "llm" and not g.read_text(encoding="utf-8").split("---", 2)[-1].strip():
                     report("FAIL", f"{rel(g)}: llm grader has no rubric body"); ok = False
                 if gtype == "tool_used" and gfm.get("tool") == "Skill":
