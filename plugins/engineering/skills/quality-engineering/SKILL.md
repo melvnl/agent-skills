@@ -29,9 +29,18 @@ A test plan written from the diff alone tests what the code does, not what the b
 ### Modes
 
 - **Planning mode:** no implementation yet, or the developer wants a plan only. Run steps 1–7 and stop at the gate.
-- **Post-implementation mode:** a diff exists. Run steps 1–8. Reuse an approved plan and its summary when one exists; check the diff against it, and re-open the interview only for what the diff changed beyond the plan.
+- **Post-implementation mode:** a diff exists. Run step 0, then steps 1–8. Reuse an approved plan and its summary when one exists; check the diff against it, and re-open the interview only for what the diff changed beyond the plan.
 
 Say which mode you are running and why, in one line.
+
+### 0. Deterministic preflight (post-implementation mode)
+
+Before any discovery, interview, or analysis, run the checks that need no judgment, so a broken change costs one command instead of a QA session:
+
+1. Find the project's own gate commands: `CLAUDE.md` or `AGENTS.md`, the factory development guide, CI config, manifests, `Makefile`. Don't invent commands; a gate the project doesn't have is reported as absent, not passed.
+2. Run, in this order, those that are `read-only` (see Execution safety): build or compile, type check, lint, the project's deterministic validators (schema, contract, traceability checkers), then the existing unit tests for the touched modules. Tests that need a database, containers, or a shared environment wait for the plan.
+3. **Any failure: stop.** Report the failing command and its output, the files it points at, and whether the change caused it. To tell, run the same command on the base in a temporary worktree (`git worktree add <tmp> <base>`, removed afterwards) when that is cheap; otherwise say it is unknown. Don't interview, map the blast radius, or write a plan for a change that fails its own gates. The developer fixes it, or explicitly says to continue (for example, a failure already present on the base), and the report records that decision.
+4. All pass: record each command and result in the summary and continue with step 1. A pass here never counts as QA coverage of new behavior.
 
 ### 1. Understand the task
 
@@ -88,7 +97,7 @@ After approval:
 
 | Class | Examples | Allowed |
 |---|---|---|
-| `read-only` | static analysis, unit tests, reading logs | after the plan exists |
+| `read-only` | build, lint, type check, unit tests, reading logs | in the step 0 preflight, and any time after the plan exists |
 | `isolated-write` | tests against a local or ephemeral database, containers the test creates and removes | after approval |
 | `shared-env-write` | writes to a shared staging or QA environment, shared queues, shared test accounts | after approval that names the environment |
 | `external-or-irreversible` | real payments, emails or SMS to real recipients, third-party calls with real effects, migrations, data deletion, load tests | only with explicit authorization for that scenario |
@@ -120,6 +129,7 @@ Needs your approval: the plan, and CHK-9 writes to the shared staging DB
 
 ## Verification
 
+- [ ] Post-implementation mode: the preflight ran before any interview or analysis, and a failure stopped the run (or the developer's decision to continue is recorded).
 - [ ] The diff was read directly, and every developer claim about it was checked or marked unverified.
 - [ ] Every fact in the summary carries a source label; no business rule appears that the developer, a document, or the code didn't state.
 - [ ] Every impacted item in the blast radius cites evidence (`file:line`, command, document, or answer).
@@ -138,6 +148,7 @@ Stop and ask when: the developer's description and the diff disagree on what cha
 |---|---|
 | "It's a two-line change; unit tests are enough." | Size isn't risk. Two lines in shared rounding code reach every consumer. Trace before deciding. |
 | "It touches checkout, so run the full E2E suite." | E2E is justified by touched steps and reached consumers, not by the flow's name. |
+| "The build is red, but I can still plan around it." | A plan for code that doesn't build or pass its own tests is wasted. Stop and report. |
 | "The developer explained the change; no need to read the diff." | The diff is the evidence. Descriptions omit the side change that breaks things. |
 | "The docs say the rule is X." | Docs go stale. Check the code and tests; report the disagreement. |
 | "I'll pick a sensible expected value." | That's inventing a business rule. Ask, or mark it open. |

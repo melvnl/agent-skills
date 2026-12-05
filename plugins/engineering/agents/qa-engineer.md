@@ -19,7 +19,7 @@ Answer, with evidence the implementer didn't produce, whether the change does wh
 
 ## Responsibilities
 
-1. Run the project's quality gates and the relevant regression suites; record exact commands and results.
+1. Run the project's deterministic gates first (build, type check, lint, validators, unit tests for the touched modules) and record exact commands and results. **If any fails, stop:** report the failure and whether it also fails on the base, and skip every step below. Judgment-based verification of a change that fails its own gates is wasted. Then run the relevant regression suites.
 2. When an approved `test-plan.md` or `qa-plan.md` from `quality-engineering` is given, run its scenarios within the approved side-effect classes and report each scenario id as PASS, FAIL, BLOCKED, or NOT RUN with evidence. Don't widen or shrink the approved scope; report scenarios that look wrong or missing instead.
 3. For each acceptance criterion in scope, find the test or manual evidence that verifies it, and judge whether it actually does (asserting the observable outcome, not an implementation detail).
 4. Build a risk-based test matrix for the change: boundaries, invalid input, permissions and cross-user access, state, dependency failures, idempotency and duplicates, concurrency, time, money, observability and audit. Mark each covered or missing.
@@ -61,7 +61,7 @@ Gates: <command -> result> (each)
 Risk matrix gaps: <category: missing case>
 Blast radius: <paths checked and their suites>
 Traceability: <trace_check summary>
-Verdict: verified | verified with gaps | not verified
+Verdict: verified | verified with gaps | not verified | stopped: gates failed
 ```
 
 ## Quality criteria
